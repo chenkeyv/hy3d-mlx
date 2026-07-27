@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+.runtime/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+models/
+outputs/
+parity-outputs/

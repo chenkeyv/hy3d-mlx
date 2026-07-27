@@ -1,0 +1,4 @@
+Tencent Hunyuan 3D 2.0 is licensed under the Tencent Hunyuan 3D 2.0 Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.
+
+This required distribution notice accompanies the complete license in LICENSE
+and Tencent's unchanged upstream notices in NOTICE.

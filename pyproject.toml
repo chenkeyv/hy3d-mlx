@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hy3d-mlx"
+version = "0.1.0.dev0"
+description = "Unofficial exact-FP16 MLX/Metal geometry runtime for Tencent Hunyuan3D-2mv"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "LicenseRef-Tencent-Hunyuan-3D-2.0-Community"
+license-files = ["LICENSE", "NOTICE", "NOTICE-MLX.txt"]
+authors = [
+  {name = "Hy3D-MLX contributors"},
+]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: MacOS X",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "huggingface-hub==1.21.0",
+  "mlx==0.31.2",
+  "numpy==2.5.0",
+  "opencv-python==4.13.0.92",
+  "pillow==12.2.0",
+  "pyyaml==6.0.3",
+  "safetensors==0.8.0",
+  "scikit-image==0.26.0",
+  "trimesh==4.12.2",
+]
+
+[project.urls]
+Upstream = "https://github.com/Tencent-Hunyuan/Hunyuan3D-2"
+
+[project.scripts]
+hy3d-mlx-guard = "hy3d_mlx.pipeline.guard:main"
+hy3d-mlx-latent = "hy3d_mlx.pipeline.latent:main"
+hy3d-mlx-mesh = "hy3d_mlx.pipeline.mesh:main"
+hy3d-mlx-models = "hy3d_mlx.pipeline.models:main"
+hy3d-mlx-parity = "hy3d_mlx.pipeline.parity:main"
+hy3d-mlx-preview = "hy3d_mlx.pipeline.preview:main"
+hy3d-mlx-run = "hy3d_mlx.pipeline.run:main"
+hy3d-mlx-validate = "hy3d_mlx.pipeline.validate:main"
+
+[tool.setuptools]
+packages = [
+  "hy3d_mlx",
+  "hy3d_mlx.backend",
+  "hy3d_mlx.pipeline",
+]
+package-dir = {hy3d_mlx = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+hy3d_mlx = [
+  "bootstrap_macos.sh",
+  "LICENSE",
+  "NOTICE",
+  "NOTICE-MLX.txt",
+  "pyproject.toml",
+  "README.md",
+  "THIRD_PARTY_NOTICES.md",
+  "SOURCE_MAP.md",
+  "uv.lock",
+  "LICENSES/*.txt",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
